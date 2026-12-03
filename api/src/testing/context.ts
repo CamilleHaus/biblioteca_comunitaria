@@ -1,5 +1,6 @@
 import { BooksService } from '../books/books.service.js';
 import { ReadersService } from '../readers/readers.service.js';
+import { ReportsService } from '../reports/reports.service.js';
 import { FixedClock } from '../common/clock.js';
 import { LoansService } from '../loans/loans.service.js';
 import { LibraryStore } from '../store/library-store.js';
@@ -14,7 +15,8 @@ export function createTestContext(now: string = TEST_NOW) {
   const books = new BooksService(store, clock);
   const readers = new ReadersService(store, clock);
   const loans = new LoansService(store, clock);
-  return { store, clock, books, readers, loans };
+  const reports = new ReportsService(store, clock);
+  return { store, clock, books, readers, loans, reports };
 }
 
 export type TestContext = ReturnType<typeof createTestContext>;
