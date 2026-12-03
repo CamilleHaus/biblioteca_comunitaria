@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { SearchQueryDto } from '../common/search-query.dto.js';
 import { BookDetail, BookSummary, CopyView } from './book-views.js';
-import { BookInputDto, CopiesQueryDto, CopyConditionDto, CopyInputDto, SearchQueryDto } from './books.dto.js';
+import { BookInputDto, CopiesQueryDto, CopyConditionDto, CopyInputDto } from './books.dto.js';
 import { BooksService } from './books.service.js';
 
 @Controller('books')

@@ -1,5 +1,6 @@
 import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import { Transform } from 'class-transformer';
+import { SearchQueryDto } from '../common/search-query.dto.js';
 
 /**
  * Body of POST /books and PATCH /books/:id. The DTO only checks types; required fields,
@@ -39,12 +40,6 @@ export class CopyConditionDto {
   @IsOptional()
   @IsString({ message: 'O estado do exemplar deve ser um texto.' })
   condition?: string;
-}
-
-export class SearchQueryDto {
-  @IsOptional()
-  @IsString({ message: 'O termo de busca deve ser um texto.' })
-  q?: string;
 }
 
 export class CopiesQueryDto extends SearchQueryDto {
