@@ -14,13 +14,13 @@ describe('BooksService', () => {
 
   describe('create', () => {
     it('creates a book with sequential id, trimmed text and no copies', () => {
-      const book = createBook('  Livro Exemplo 01  ', ' Autora Exemplo A ', { year: 2001, isbn: '978-85-0000-000-1' });
+      const book = createBook('  Livro Exemplo 01  ', ' Autora Exemplo A ', { year: 2001, isbn: '978-850-000-000-1' });
       expect(book).toMatchObject({
         id: 'book-1',
         title: 'Livro Exemplo 01',
         author: 'Autora Exemplo A',
         year: 2001,
-        isbn: '978-85-0000-000-1',
+        isbn: '978-850-000-000-1',
         createdAt: '2027-01-04T15:00:00.000Z',
         copies: [],
         copiesCount: 0,
@@ -68,7 +68,7 @@ describe('BooksService', () => {
       ]);
     });
 
-    it.each(['8500000001', '85-000-0000-1', '9788500000001', '978-85-0000-000-1'])('accepts the ISBN %s', (isbn) => {
+    it.each(['8500000001', '85-000-0000-1', '9788500000001', '978-850-000-000-1'])('accepts the ISBN %s', (isbn) => {
       expect(createBook('Livro', 'Autor', { isbn }).isbn).toBe(isbn);
     });
 
@@ -88,10 +88,10 @@ describe('BooksService', () => {
 
     it('rejects a duplicated ISBN even with different hyphenation (409)', () => {
       createBook('Livro Exemplo 01', 'Autora', { isbn: '9788500000001' });
-      const error = captureHttpError(() => createBook('Livro Exemplo 02', 'Autora', { isbn: '978-85-0000-000-1' }));
+      const error = captureHttpError(() => createBook('Livro Exemplo 02', 'Autora', { isbn: '978-850-000-000-1' }));
       expect(error.status).toBe(409);
       expect(error.body).toMatchObject({
-        message: 'Já existe um livro com o ISBN 978-85-0000-000-1: "Livro Exemplo 01" (book-1).',
+        message: 'Já existe um livro com o ISBN 978-850-000-000-1: "Livro Exemplo 01" (book-1).',
       });
     });
 

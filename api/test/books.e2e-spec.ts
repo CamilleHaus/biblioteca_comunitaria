@@ -17,7 +17,7 @@ describe('Books and copies (e2e)', () => {
     it('201: creates a book', async () => {
       const response = await request(t.server())
         .post('/books')
-        .send({ title: 'Livro Exemplo 01', author: 'Autora Exemplo A', year: 2010, isbn: '978-85-0000-000-1' })
+        .send({ title: 'Livro Exemplo 01', author: 'Autora Exemplo A', year: 2010, isbn: '978-850-000-000-1' })
         .expect(201);
       expect(response.body).toMatchObject({
         id: 'book-1',
