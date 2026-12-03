@@ -1,4 +1,5 @@
-import { BadRequestException, ValidationError } from '@nestjs/common';
+import { BadRequestException } from '@nestjs/common';
+import { ValidationError } from 'class-validator';
 
 export interface ErrorBody {
   statusCode: number;

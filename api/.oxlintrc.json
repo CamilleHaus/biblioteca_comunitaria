@@ -6,6 +6,7 @@
     "no-unused-vars": "error",
     "typescript/no-explicit-any": "error",
     "eqeqeq": "error",
+    "vitest/expect-expect": ["error", { "assertFunctionNames": ["expect", "request.**.expect"] }],
     "typescript/no-extraneous-class": ["warn", { "allowWithDecorator": true }],
     "no-console": ["error", { "allow": ["log", "error"] }],
     "typescript/consistent-type-imports": "off",
