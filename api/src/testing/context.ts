@@ -1,6 +1,7 @@
 import { BooksService } from '../books/books.service.js';
 import { ReadersService } from '../readers/readers.service.js';
 import { FixedClock } from '../common/clock.js';
+import { LoansService } from '../loans/loans.service.js';
 import { LibraryStore } from '../store/library-store.js';
 
 /** Monday 2027-01-04, 12:00 in Brasília: the fixed "now" of every unit test. */
@@ -12,7 +13,8 @@ export function createTestContext(now: string = TEST_NOW) {
   const clock = new FixedClock(now);
   const books = new BooksService(store, clock);
   const readers = new ReadersService(store, clock);
-  return { store, clock, books, readers };
+  const loans = new LoansService(store, clock);
+  return { store, clock, books, readers, loans };
 }
 
 export type TestContext = ReturnType<typeof createTestContext>;
