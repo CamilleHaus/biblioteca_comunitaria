@@ -12,9 +12,14 @@ async function ReaderDetail({ params }: { params: PageProps<'/leitores/[id]'>['p
     <>
       <div className="page-header">
         <h1>{reader.name}</h1>
-        <Link href={`/leitores/${reader.id}/editar`} className="button secondary">
-          Editar leitor
-        </Link>
+        <div className="actions">
+          <Link href={`/emprestimos/novo?readerId=${reader.id}`} className="button">
+            Novo empréstimo
+          </Link>
+          <Link href={`/leitores/${reader.id}/editar`} className="button secondary">
+            Editar leitor
+          </Link>
+        </div>
       </div>
       <dl className="details">
         <dt>Telefone</dt>
@@ -29,7 +34,7 @@ async function ReaderDetail({ params }: { params: PageProps<'/leitores/[id]'>['p
         </dd>
       </dl>
       <h2>Histórico de empréstimos</h2>
-      <LoansTable loans={loans} showReader={false} emptyMessage="Este leitor ainda não fez empréstimos." />
+      <LoansTable loans={loans} showReader={false} withActions emptyMessage="Este leitor ainda não fez empréstimos." />
     </>
   );
 }

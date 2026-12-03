@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import { formatDay, formatDateTime } from '@/lib/library-time';
 import type { Loan } from '@/lib/types';
+import { LoanActions } from './loan-actions';
 import { StatusBadge } from './status-badge';
 
 interface LoansTableProps {
   loans: Loan[];
   showReader?: boolean;
+  withActions?: boolean;
   emptyMessage: string;
 }
 
-export function LoansTable({ loans, showReader = true, emptyMessage }: LoansTableProps) {
+export function LoansTable({ loans, showReader = true, withActions = false, emptyMessage }: LoansTableProps) {
   if (loans.length === 0) return <p className="empty">{emptyMessage}</p>;
   return (
     <table className="table">
@@ -21,6 +23,7 @@ export function LoansTable({ loans, showReader = true, emptyMessage }: LoansTabl
           <th>Emprestado em</th>
           <th>Prazo</th>
           <th>Situação</th>
+          {withActions && <th>Ações</th>}
         </tr>
       </thead>
       <tbody>
@@ -45,6 +48,11 @@ export function LoansTable({ loans, showReader = true, emptyMessage }: LoansTabl
               {loan.status === 'overdue' && <small> {loan.daysOverdue} dia(s)</small>}
               {loan.returnedAt && <small> em {formatDateTime(loan.returnedAt)}</small>}
             </td>
+            {withActions && (
+              <td>
+                <LoanActions loan={loan} />
+              </td>
+            )}
           </tr>
         ))}
       </tbody>

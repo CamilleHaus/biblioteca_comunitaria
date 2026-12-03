@@ -40,6 +40,7 @@ async function BookDetail({ params }: { params: PageProps<'/livros/[id]'>['param
               <th>Etiqueta</th>
               <th>Estado</th>
               <th>Situação</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -49,6 +50,9 @@ async function BookDetail({ params }: { params: PageProps<'/livros/[id]'>['param
                 <td>{COPY_CONDITION_LABELS[copy.condition]}</td>
                 <td>
                   <CopySituation copy={copy} />
+                </td>
+                <td>
+                  {copy.available && <Link href={`/emprestimos/novo?copyId=${copy.id}`}>Emprestar</Link>}
                 </td>
               </tr>
             ))}
